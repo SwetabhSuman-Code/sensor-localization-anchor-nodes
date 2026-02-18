@@ -1,32 +1,39 @@
+from utils import generate_anchors, generate_unknown_nodes, calculate_distances, calculate_error
 from localization import trilateration
-from utils import generate_anchor_nodes, generate_unknown_node, calculate_distances
-
+from visualization import plot_network
 
 def main():
 
-    print("Sensor Localization using Anchor Nodes\n")
+    print("\nSensor Localization System\n")
 
-    anchors = generate_anchor_nodes()
-    unknown = generate_unknown_node()
+    anchors = generate_anchors(4)
+    unknown_nodes = generate_unknown_nodes(5)
 
-    distances = calculate_distances(anchors, unknown)
+    estimated_nodes = []
 
-    estimated = trilateration(anchors, distances)
+    total_error = 0
 
-    print("Anchor Nodes:")
-    for i, anchor in enumerate(anchors):
-        print(f"Anchor {i+1}: {anchor}")
+    for unknown in unknown_nodes:
 
-    print("\nActual Unknown Position:")
-    print(unknown)
+        distances = calculate_distances(anchors, unknown)
 
-    print("\nEstimated Position:")
-    print(estimated)
+        estimated = trilateration(anchors, distances)
 
-    error = ((unknown[0]-estimated[0])**2 + (unknown[1]-estimated[1])**2)**0.5
+        estimated_nodes.append(estimated)
 
-    print("\nLocalization Error:")
-    print(round(error, 4))
+        error = calculate_error(unknown, estimated)
+
+        total_error += error
+
+        print(f"Actual: {unknown}")
+        print(f"Estimated: {estimated}")
+        print(f"Error: {error:.4f}\n")
+
+    avg_error = total_error / len(unknown_nodes)
+
+    print(f"Average Error: {avg_error:.4f}")
+
+    plot_network(anchors, unknown_nodes, estimated_nodes)
 
 
 if __name__ == "__main__":

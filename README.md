@@ -1,18 +1,28 @@
 # Sensor Localization using Anchor Nodes
 
-This project estimates unknown sensor position using trilateration algorithm.
+## Overview
+This project implements trilateration algorithm to estimate unknown sensor positions using anchor nodes.
 
-## Technologies Used
+## Features
+- Multiple sensor localization
+- Error analysis
+- Graph visualization
+- Least squares trilateration
+
+## Technologies
 - Python
-- Trilateration Algorithm
-- Anchor Nodes
+- NumPy
+- Matplotlib
+- Git
 
 ## How to Run
 
+pip install numpy matplotlib
+
 python main.py
 
-## Output Example
+## Output
+Displays estimated positions and visualization graph.
 
-Actual Position: (4.2, 6.3)
-Estimated Position: (4.19, 6.31)
-Error: 0.02
+## Author
+Swetabh Suman

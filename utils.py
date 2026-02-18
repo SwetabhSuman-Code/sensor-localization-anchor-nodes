@@ -1,30 +1,26 @@
-import random
-import math
+import numpy as np
 
-def generate_anchor_nodes():
-    """Generate 3 anchor nodes"""
-    anchors = [
-        (0, 0),
-        (10, 0),
-        (5, 10)
-    ]
-    return anchors
+def generate_anchors(n=4):
+    """Generate anchor nodes"""
+    return np.random.uniform(0, 100, (n, 2))
 
 
-def generate_unknown_node():
-    """Generate random unknown node"""
-    return (random.uniform(1, 9), random.uniform(1, 9))
+def generate_unknown_nodes(n=5):
+    """Generate unknown sensor nodes"""
+    return np.random.uniform(0, 100, (n, 2))
 
 
 def calculate_distances(anchors, unknown):
-    """Calculate distances from unknown to anchors"""
+    """Calculate distances from unknown node"""
     distances = []
 
     for anchor in anchors:
-        d = math.sqrt(
-            (anchor[0] - unknown[0])**2 +
-            (anchor[1] - unknown[1])**2
-        )
+        d = np.linalg.norm(anchor - unknown)
         distances.append(d)
 
     return distances
+
+
+def calculate_error(actual, estimated):
+    """Calculate localization error"""
+    return np.linalg.norm(np.array(actual) - np.array(estimated))

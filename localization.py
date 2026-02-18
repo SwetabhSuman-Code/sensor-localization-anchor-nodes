@@ -1,31 +1,34 @@
-import math
+import numpy as np
 
-def distance(p1, p2):
-    """Calculate Euclidean distance"""
-    return math.sqrt((p1[0] - p2[0])**2 + (p1[1] - p2[1])**2)
-
-
-def trilateration(anchor_positions, distances):
+def trilateration(anchors, distances):
     """
-    Estimate unknown sensor position using trilateration
-    Requires 3 anchor nodes
+    Trilateration using least squares method
+    anchors: list of (x, y)
+    distances: list of distances to anchors
     """
 
-    x1, y1 = anchor_positions[0]
-    x2, y2 = anchor_positions[1]
-    x3, y3 = anchor_positions[2]
+    A = []
+    B = []
 
-    r1, r2, r3 = distances
+    x1, y1 = anchors[0]
+    d1 = distances[0]
 
-    A = 2*(x2-x1)
-    B = 2*(y2-y1)
-    C = r1**2 - r2**2 - x1**2 + x2**2 - y1**2 + y2**2
+    for i in range(1, len(anchors)):
+        xi, yi = anchors[i]
+        di = distances[i]
 
-    D = 2*(x3-x2)
-    E = 2*(y3-y2)
-    F = r2**2 - r3**2 - x2**2 + x3**2 - y2**2 + y3**2
+        A.append([
+            2*(xi-x1),
+            2*(yi-y1)
+        ])
 
-    x = (C*E - F*B) / (E*A - B*D)
-    y = (C*D - A*F) / (B*D - A*E)
+        B.append(
+            d1**2 - di**2 - x1**2 + xi**2 - y1**2 + yi**2
+        )
 
-    return (x, y)
+    A = np.array(A)
+    B = np.array(B)
+
+    position = np.linalg.lstsq(A, B, rcond=None)[0]
+
+    return position[0], position[1]
